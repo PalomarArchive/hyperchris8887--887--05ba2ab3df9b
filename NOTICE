@@ -2,8 +2,17 @@ Erdős problem 887
 Copyright 2026 Christopher Bowes. Apache-2.0 covers the code. The paper is © Christopher Bowes.
 
 Erdos887.lean adapts code from openai/math (Apache-2.0).
-Bridge887.lean adapts statements by the Formal Conjectures Authors (2025, Apache-2.0).
+Challenge.lean and Solution.lean adapts statements by the Formal Conjectures Authors (2025, Apache-2.0).
 The build configuration and dependency hashes follow the Erdős Problem a Day rebuild.
 https://github.com/pw/erdosproblemaday-verification/tree/5d9136b402cec77607ebaf99517812624f4d1447/887/bowes-five-divisors-lean-rebuilt
 
-AI assistance: GPT-6.2 (original submission), Codex (packaging and bridge).
+AI assistance: GPT-6.2 (original submission), Codex (packaging, bridge and Lean 4.35 port).
+
+OAI/ is the import closure from https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean (Apache-2.0).
+Files adapted for 4.35
+OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+OAI/NumberTheory/Transcendence/MumfordTate/Refine/Sign.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+OAI/NumberTheory/Transcendence/Site/Points.lean

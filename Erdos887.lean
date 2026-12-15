@@ -1,49 +1,53 @@
+module
 /-
 Erdős Problem 887 and the Optimal Bound for Divisors Near the Square Root
 Christopher Bowes
 
-Single-file formalization. Lean 4.34.1 with Mathlib and OAI dependencies
-as pinned in the accompanying project. Run lake env lean Erdos887.lean
-from the project directory after building the dependencies.
+Lean 4.35.0-rc2 port of the single-file proof.
 The three final statements and the axiom check appear at the end.
 The project includes the Apache 2.0 license for adaptations from OpenAI.
 -/
-import OAI.NumberTheory.Vojta.Main
-import OAI.NumberTheory.Vojta.Geometry.Birational.PoleCriterion
-import OAI.NumberTheory.Vojta.Statements
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Tactic.Ring.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.RingTheory.MvPolynomial.Localization
-import OAI.NumberTheory.Transcendence.Geo.Proj.Projective
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
-import Mathlib.FieldTheory.RatFunc.Basic
-import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Data.Finset.Powerset
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.TensorProduct.Quotient
-import OAI.NumberTheory.Vojta.KrullDimension
-import OAI.NumberTheory.Vojta.Geometry.Birational.BigPullback
-import OAI.NumberTheory.Vojta.Geometry.Birational.Existence
-import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Reduced
-import OAI.NumberTheory.Vojta.Comparison.GeneralType
-import Mathlib.RingTheory.Derivation.Basic
-import OAI.NumberTheory.Vojta.Geometry.Logarithmic.LocalFormula
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-import OAI.NumberTheory.Vojta.Geometry.Birational.ResolutionCriteria
-import Mathlib.LinearAlgebra.Dual.Lemmas
+public import OAI.NumberTheory.Vojta.Main
+public import OAI.NumberTheory.Transcendence.Geo.Proj.LineExtension
+public import OAI.NumberTheory.Transcendence.Geo.Smooth.DimensionSmooth
+public import OAI.NumberTheory.Transcendence.Geo.Smooth.Dimension
+public import OAI.NumberTheory.Transcendence.Geo.Point.Residue
+public import OAI.NumberTheory.Vojta.Geometry.Birational.PoleCriterion
+public import OAI.NumberTheory.Vojta.Statements
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Tactic.Ring.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.RingTheory.MvPolynomial.Localization
+public import OAI.NumberTheory.Transcendence.Geo.Proj.Projective
+public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+public import Mathlib.FieldTheory.RatFunc.Basic
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.TensorProduct.Quotient
+public import OAI.NumberTheory.Vojta.KrullDimension
+public import OAI.NumberTheory.Vojta.Geometry.Birational.BigPullback
+public import OAI.NumberTheory.Vojta.Geometry.Birational.Existence
+public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Reduced
+public import OAI.NumberTheory.Vojta.Comparison.GeneralType
+public import Mathlib.RingTheory.Derivation.Basic
+public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.LocalFormula
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+public import OAI.NumberTheory.Vojta.Geometry.Birational.ResolutionCriteria
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+@[expose] public section
 /-! ## Erdos887/Arithmetic.lean -/
 section
 /-!

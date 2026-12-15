@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "Erdős 887 — The optimal bound for divisors near the square root"
+  description: >-
+    For each fixed positive C and every sufficiently large natural number n,
+    at most five divisors of n lie strictly between √n and √n + C n^(1/4).
+    Five is the least uniform bound. The threshold may depend on C.
+    The upper bound uses the formal proof of strong Bombieri–Lang in openai/math.
+  authors: ["Christopher Bowes"]
+  responsible_maintainers: ["Christopher Bowes"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N37"]
+sources:
+  - title: "Erdős Problem 887 and the Optimal Bound for Divisors Near the Square Root"
+    authors: ["Christopher Bowes"]
+    id: "https://github.com/hyperchris8887/887/blob/58934d30250c15b967a612533ddc8d22e56857bd/erdos887.pdf"
+    type: paper
+    location: "https://github.com/hyperchris8887/887/tree/58934d30250c15b967a612533ddc8d22e56857bd"
+    relationship: formalizes
+    license: unknown
+    author_endorsement: participated
+  - title: "Formal Conjectures, Erdős problem 887"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9ffa7bd5a460631db90ce965bf3121f3d66d31fb/FormalConjectures/ErdosProblems/887.lean"
+    type: other
+    relationship: adapts
+    license: Apache-2.0
+    author_endorsement: not-contacted
+    note: "The challenge uses parts i and ii with the value fixed to five and adds an explicit leastness statement."
+  - title: "OpenAI Lean formalization of strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    type: other
+    relationship: adapts
+    license: Apache-2.0
+    author_endorsement: not-contacted
+    note: "The project includes the proof dependency closure with compatibility changes for Lean 4.35."
+related_formalizations:
+  - id: "https://github.com/hyperchris8887/887/tree/e5140fe1fecf4ae9a4574509bfa55745c9eed89f"
+    relationship: adapts
+    note: "Original Lean 4.34.1 proof and bridge."
+  - id: "https://github.com/pw/erdosproblemaday-verification/tree/5d9136b402cec77607ebaf99517812624f4d1447/887/bowes-five-divisors-lean-rebuilt"
+    relationship: builds-on
+    note: "Independent check of the original proof and an earlier bridge. The import list was taken from this rebuild."
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2"]
+      tool_setup: "Reported for the original submission by Erdős Problem a Day."
+    - method: agent
+      models: ["GPT-6"]
+      framework: Codex
+      tool_setup: "Packaging, new bridge, module conversion and dependency port."
+  notes: "The original proof was supplied by Christopher Bowes. Detailed original prompt and cost records were unavailable."
+review:
+  status: agent-reviewed
+  reviewers: ["Erdős Problem a Day (automated rebuild)"]
+  notes: "https://erdosproblemaday.com/day/887-five-divisors-near-sqrt-n-lean-rebuilt covers the 4.34.1 proof and the reviewers’ own bridge only. No journal review is claimed."
+fidelity:
+  divergences: "The comparison covers both questions and leastness. It does not separately compare the stronger attainment threshold for nonsquares or the auxiliary six-square theorem."
