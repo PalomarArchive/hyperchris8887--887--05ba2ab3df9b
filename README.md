@@ -1,6 +1,6 @@
 # Erdős problem 887 · Five divisors near the square root
 
-Christopher Bowes · [Paper (PDF)](erdos887.pdf) · [Lean proof](Erdos887.lean) · [Independent rebuild](https://erdosproblemaday.com/day/887-five-divisors-near-sqrt-n-lean-rebuilt)
+Christopher Bowes · [Paper (PDF)](erdos887.pdf) · [Lean proof](Erdos887.lean) · [Complete project](erdos887-lean.zip) · [Independent rebuild](https://erdosproblemaday.com/day/887-five-divisors-near-sqrt-n-lean-rebuilt)
 
 For every fixed C > 0 and all sufficiently large n, at most **five** divisors of n lie strictly between √n and √n + C n^(1/4). For every C > 2√3 infinitely many nonsquares attain five. The threshold may depend on C.
 
@@ -19,12 +19,12 @@ The first command streams the [OpenAI archive](https://github.com/openai/math/tr
 
 | File | Role |
 | --- | --- |
-| erdos887.pdf | Seven-page manuscript, identical to the copy checked in the independent rebuild. |
+| erdos887.pdf | Seven-page manuscript with both proof downloads linked to GitHub. All pages render identically to the original. |
 | Erdos887.lean | Byte-for-byte proof checked by Erdős Problem a Day. The final declarations include Erdos887Verification.optimal and Erdos887Verification.attained. |
 | Bridge887.lean | New bridge to [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9ffa7bd5a460631db90ce965bf3121f3d66d31fb/FormalConjectures/ErdosProblems/887.lean). Erdos887.sharp proves leastness in the floor/ceiling formulation. Parts i and ii follow with answer 5. |
 | OAI.sha256 | Per-file digests from the independent rebuild. |
 
-[SHA-256 checksums](SOURCE_SHA256.txt) cover both the paper and the original proof. The SHA-256 of Erdos887.lean is `413f45dccfbb105a3bc209000da9b49f55304acbcf75561f5f935999c19e8b78`. Compare the [reviewers’ hashes, logs and original bridge](https://github.com/pw/erdosproblemaday-verification/tree/5d9136b402cec77607ebaf99517812624f4d1447/887/bowes-five-divisors-lean-rebuilt). Their report covers their own bridge. This repository gives both declarations their Formal Conjectures names and makes the least-bound claim explicit. Check the printed axiom reports for only propext, Classical.choice and Quot.sound or a subset.
+The [original PDF](https://github.com/hyperchris8887/887/blob/02738f6227620d734d951683897cf45ae5d69c21/erdos887.pdf) and [original checksums](https://github.com/hyperchris8887/887/blob/02738f6227620d734d951683897cf45ae5d69c21/SOURCE_SHA256.txt) remain pinned for independent comparison. Only two hyperlink targets changed in the reading copy. [Current checksums](SOURCE_SHA256.txt) cover the GitHub edition, the proof and the project ZIP. The SHA-256 of Erdos887.lean is `413f45dccfbb105a3bc209000da9b49f55304acbcf75561f5f935999c19e8b78`. Compare the [reviewers’ hashes, logs and original bridge](https://github.com/pw/erdosproblemaday-verification/tree/5d9136b402cec77607ebaf99517812624f4d1447/887/bowes-five-divisors-lean-rebuilt). Their report covers their own bridge. This repository gives both declarations their Formal Conjectures names and makes the least-bound claim explicit. Check the printed axiom reports for only propext, Classical.choice and Quot.sound or a subset.
 
 ## Provenance
 
